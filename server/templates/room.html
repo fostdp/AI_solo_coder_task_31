@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>团队番茄钟 - 房间</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="room-container">
+        <header class="room-header">
+            <div class="room-info">
+                <h1 class="room-title">🍅 团队番茄钟</h1>
+                <div class="room-id-container">
+                    <span class="room-id-label">房间号:</span>
+                    <span id="roomIdDisplay" class="room-id">加载中...</span>
+                    <button id="copyRoomIdBtn" class="btn-icon" title="复制房间号">
+                        📋
+                    </button>
+                </div>
+            </div>
+            <div class="room-actions">
+                <button id="leaveRoomBtn" class="btn btn-small btn-secondary">
+                    离开房间
+                </button>
+            </div>
+        </header>
+
+        <main class="room-main">
+            <div class="pomodoro-section">
+                <div id="phaseIndicator" class="phase-indicator phase-idle">
+                    <span id="phaseText">准备开始</span>
+                </div>
+                
+                <div class="timer-container">
+                    <div id="timerDisplay" class="timer-display">25:00</div>
+                </div>
+
+                <div class="current-task-section" id="currentTaskSection">
+                    <span class="current-task-label">当前任务:</span>
+                    <span id="currentTaskDisplay" class="current-task-text">无</span>
+                    <button id="clearCurrentTaskBtn" class="btn-icon hidden" title="取消关联">
+                        ✕
+                    </button>
+                </div>
+
+                <div class="session-info">
+                    <span id="sessionCount">已完成: 0 个番茄钟</span>
+                </div>
+
+                <div class="control-buttons">
+                    <button id="startBtn" class="btn btn-primary btn-large">
+                        ▶ 开始
+                    </button>
+                    <button id="pauseBtn" class="btn btn-warning btn-large hidden">
+                        ⏸ 暂停
+                    </button>
+                    <button id="resetBtn" class="btn btn-secondary btn-large">
+                        🔄 重置
+                    </button>
+                    <button id="completeBtn" class="btn btn-success btn-large hidden">
+                        ✅ 我完成了
+                    </button>
+                </div>
+            </div>
+
+            <div class="sidebar">
+                <div class="tasks-section">
+                    <div class="section-header">
+                        <h3 class="section-title">任务列表</h3>
+                        <button id="addTaskBtn" class="btn btn-small btn-primary">
+                            + 添加
+                        </button>
+                    </div>
+                    
+                    <div id="addTaskForm" class="add-task-form hidden">
+                        <input 
+                            type="text" 
+                            id="newTaskTitle" 
+                            placeholder="任务标题"
+                            class="input-field"
+                        >
+                        <textarea 
+                            id="newTaskDesc" 
+                            placeholder="描述（可选）"
+                            class="textarea-field"
+                            rows="2"
+                        ></textarea>
+                        <div class="task-form-row">
+                            <div class="form-group">
+                                <label class="field-label">优先级:</label>
+                                <select id="newTaskPriority" class="select-field">
+                                    <option value="1">低</option>
+                                    <option value="2" selected>中</option>
+                                    <option value="3">高</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="field-label">预计番茄钟:</label>
+                                <input 
+                                    type="number" 
+                                    id="newTaskEstimate" 
+                                    value="1" 
+                                    min="1" 
+                                    max="10"
+                                    class="input-small"
+                                >
+                            </div>
+                        </div>
+                        <div class="task-form-actions">
+                            <button id="cancelAddTaskBtn" class="btn btn-small btn-secondary">
+                                取消
+                            </button>
+                            <button id="confirmAddTaskBtn" class="btn btn-small btn-primary">
+                                添加
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="tasksList" class="tasks-list">
+                        <p class="empty-message">暂无任务</p>
+                    </div>
+                </div>
+
+                <div class="users-section">
+                    <h3 class="section-title">房间成员</h3>
+                    <div id="usersList" class="users-list">
+                        <p class="empty-message">暂无成员</p>
+                    </div>
+                </div>
+
+                <div class="completions-section">
+                    <h3 class="section-title">本次完成情况</h3>
+                    <div id="completionsList" class="completions-list">
+                        <p class="empty-message">还没有人完成</p>
+                    </div>
+                </div>
+
+                <div class="history-section">
+                    <h3 class="section-title">历史记录</h3>
+                    <div id="historyList" class="history-list">
+                        <p class="empty-message">暂无历史记录</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <div id="notification" class="notification hidden">
+            <span id="notificationText"></span>
+        </div>
+
+        <div id="copyToast" class="toast hidden">
+            房间号已复制到剪贴板!
+        </div>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="/static/js/room.js"></script>
+</body>
+</html>
